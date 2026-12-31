@@ -1,1 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanCity - Citizen Waste Reporting</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <nav class="bg-emerald-700 text-white p-4 shadow-md flex justify-between items-center">
+        <h1 class="text-xl font-bold tracking-tight">CleanCity Monitor</h1>
+        <a href="/admin.html" class="text-sm bg-emerald-800 hover:bg-emerald-900 px-3 py-1.5 rounded">Municipal Portal &rarr;</a>
+    </nav>
+
+    <main class="max-w-xl mx-auto p-4 space-y-8">
+        <!-- Report Form -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-lg font-semibold mb-4 text-emerald-800">Report Uncollected Garbage</h2>
+            <form id="reportForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">1. Capture / Upload Photo *</label>
+                    <input type="file" id="photo" accept="image/*" capture="environment" required
+                           class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"/>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">2. Geo-Tag Location *</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="gpsDisplay" readonly placeholder="Click button to fetch GPS..."
+                               class="w-full bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-sm"/>
+                        <button type="button" onclick="getLocation()"
+                                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap">
+                            Get GPS
+                        </button>
+                    </div>
+                    <input type="hidden" id="latitude" required>
+                    <input type="hidden" id="longitude" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">3. Waste Category</label>
+                    <select id="wasteType" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                        <option value="Overflowing Public Bin">Overflowing Public Bin</option>
+                        <option value="Roadside Dumping">Illegal Roadside Dumping</option>
+                        <option value="Construction Debris">Construction & Demolition Debris</option>
+                        <option value="Dead Animal / Bio-waste">Bio-waste / Hazardous</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Landmark / Notes</label>
+                    <textarea id="description" rows="2" placeholder="Near main bus stop, ward no..."
+                              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg shadow transition">
+                    Submit Geo-Tagged Report
+                </button>
+            </form>
+            <div id="submitResult" class="mt-4 hidden p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm"></div>
+        </section>
+
+        <!-- Status Tracker -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-lg font-semibold mb-3 text-slate-800">Track Complaint Status</h2>
+            <div class="flex gap-2">
+                <input type="text" id="trackInput" placeholder="Enter Ticket ID (e.g., WM-123456)"
+                       class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase"/>
+                <button onclick="trackComplaint()"
+                        class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                    Track
+                </button>
+            </div>
+            <div id="trackResult" class="mt-4 hidden"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
 
